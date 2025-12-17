@@ -118,12 +118,12 @@ class ModelService:
         return {
             # OpenAI
             # Update to GPT-5 family; replace with the exact deployment/model ID you have access to.
-            "openai": "gpt-5",
+            "openai": "gpt-4o",
             # Anthropic
             # Claude 3.5 Sonnet - current stable model
             "anthropic": "claude-sonnet-4-20250514",
             # Moonshot Kimi K2 0905 preview via Anthropic-compatible endpoint
-            "kimi": "kimi-k2-0905-preview"
+            "kimi": "moonshot-v1-128k"
         }
     
     def get_api_key_env_var(self, model_id: str) -> Optional[str]:
