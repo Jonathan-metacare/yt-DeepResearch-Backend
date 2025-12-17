@@ -285,14 +285,17 @@ class DeepResearchService:
             if model == "openai":
                 # Ensure we use default OpenAI base URL
                 os.environ.pop("ANTHROPIC_BASE_URL", None)
+                os.environ.pop("OPENAI_API_BASE", None)
             elif model == "anthropic":
                 # Ensure we use default Anthropic base URL
                 os.environ.pop("ANTHROPIC_BASE_URL", None)
+                os.environ.pop("OPENAI_API_BASE", None)
             elif model == "kimi":
-                # Kimi K2 uses Anthropic-compatible API via Moonshot endpoint
-                # Set Anthropic base URL to Moonshot AI Anthropic-compatible endpoint
-                os.environ["ANTHROPIC_BASE_URL"] = "https://api.moonshot.ai/anthropic"
-                logger.info(f"Configured Kimi K2-Instruct-0905 with Anthropic-compatible API via Moonshot endpoint")
+                # Kimi uses OpenAI-compatible API via Moonshot endpoint
+                os.environ["OPENAI_API_BASE"] = "https://api.moonshot.cn/v1"
+                # Ensure we don't have Anthropic URL set
+                os.environ.pop("ANTHROPIC_BASE_URL", None)
+                logger.info(f"Configured Kimi (Moonshot) with OpenAI-compatible API")
             
             # LEGACY: Old complex API keys system (commented out for future env variable use)
             # api_keys = {}
@@ -306,7 +309,7 @@ class DeepResearchService:
             # For Kimi, we need to specify the model provider explicitly
             model_provider = None
             if model == "kimi":
-                model_provider = "anthropic"  # Kimi uses Anthropic-compatible API
+                model_provider = "openai"  # Kimi uses OpenAI-compatible API
             elif model == "openai":
                 model_provider = "openai"
             elif model == "anthropic":
